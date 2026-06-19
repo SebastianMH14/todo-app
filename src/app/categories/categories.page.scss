@@ -1,0 +1,19 @@
+.form-actions {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.preview-row {
+  margin: 1rem 0 0.5rem;
+}
+
+ion-chip {
+  color: #ffffff;
+}
+
+.empty-state {
+  color: var(--ion-color-medium);
+  padding: 1rem;
+  text-align: center;
+}

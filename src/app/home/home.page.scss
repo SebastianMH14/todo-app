@@ -1,27 +1,37 @@
-#container {
+.summary-card {
+  border-left: 4px solid var(--ion-color-primary);
+}
+
+.form-actions {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.task-item {
+  --padding-start: 0.5rem;
+  --inner-padding-end: 0.5rem;
+  align-items: flex-start;
+}
+
+.completed {
+  color: var(--ion-color-medium);
+  text-decoration: line-through;
+}
+
+.task-meta {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+}
+
+ion-chip {
+  color: #ffffff;
+  min-height: 1.65rem;
+}
+
+.empty-card {
   text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-#container strong {
-  font-size: 20px;
-  line-height: 26px;
-}
-
-#container p {
-  font-size: 16px;
-  line-height: 22px;
-
-  color: #8c8c8c;
-
-  margin: 0;
-}
-
-#container a {
-  text-decoration: none;
 }

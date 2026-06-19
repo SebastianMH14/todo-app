@@ -1,15 +1,24 @@
 {
-  "name": "todo-app",
-  "version": "0.0.1",
-  "author": "Ionic Framework",
-  "homepage": "https://ionicframework.com/",
+  "name": "ionic-todo-categories",
+  "version": "1.0.0",
+  "author": "Mobile Developer",
+  "homepage": "./",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "ionic:serve": "ionic serve",
     "build": "ng build",
+    "build:dev": "ng build --configuration development",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "cap:sync": "npm run build && npx cap sync",
+    "cap:sync:android": "npm run build && npx cap sync android",
+    "cap:sync:ios": "npm run build && npx cap sync ios",
+    "android": "npm run cap:sync:android && npx cap open android",
+    "ios": "npm run cap:sync:ios && npx cap open ios",
+    "build:android:debug": "npm run cap:sync:android && cd android && ./gradlew assembleDebug",
+    "build:android:release": "npm run cap:sync:android && cd android && ./gradlew assembleRelease"
   },
   "private": true,
   "dependencies": {
@@ -17,6 +26,7 @@
     "@angular/common": "20.3.25",
     "@angular/compiler": "20.3.25",
     "@angular/core": "20.3.25",
+    "@angular/fire": "^20.0.1",
     "@angular/forms": "20.3.25",
     "@angular/platform-browser": "20.3.25",
     "@angular/platform-browser-dynamic": "20.3.25",
@@ -27,6 +37,8 @@
     "@capacitor/keyboard": "8.0.5",
     "@capacitor/status-bar": "8.0.2",
     "@ionic/angular": "^8.0.0",
+    "@ionic/storage-angular": "^4.0.0",
+    "firebase": "^11.10.0",
     "ionicons": "^7.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
@@ -42,7 +54,9 @@
     "@angular/cli": "20.3.28",
     "@angular/compiler-cli": "20.3.25",
     "@angular/language-service": "20.3.25",
+    "@capacitor/android": "^8.4.1",
     "@capacitor/cli": "8.4.0",
+    "@capacitor/ios": "^8.4.1",
     "@ionic/angular-toolkit": "^12.0.0",
     "@types/jasmine": "~5.1.0",
     "@typescript-eslint/eslint-plugin": "^8.18.0",
@@ -60,5 +74,5 @@
     "karma-jasmine-html-reporter": "~2.1.0",
     "typescript": "~5.9.0"
   },
-  "description": "An Ionic project"
+  "description": "Ionic Angular To-Do app con CRUD de categorías, filtros y Firebase Remote Config."
 }

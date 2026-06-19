@@ -1,20 +1,134 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>To-Do App</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/categories" [disabled]="!flags.categoriesEnabled">
+        Categorías
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-card class="summary-card">
+    <ion-card-header>
+      <ion-card-title>Mis tareas</ion-card-title>
+      <ion-card-subtitle>
+        {{ pendingTasksCount }} pendientes · {{ completedTasksCount }} completadas
+      </ion-card-subtitle>
+    </ion-card-header>
+  </ion-card>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ editingTaskId ? 'Editar tarea' : 'Nueva tarea' }}</ion-card-title>
+      <ion-card-subtitle *ngIf="!flags.categoriesEnabled">
+        El feature flag de Remote Config tiene desactivadas las categorías.
+      </ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Título</ion-label>
+        <ion-input
+          [(ngModel)]="taskForm.title"
+          autocomplete="off"
+          placeholder="Ej: Comprar comida para los gatos">
+        </ion-input>
+      </ion-item>
+
+      <ion-item *ngIf="flags.advancedTaskFormEnabled">
+        <ion-label position="stacked">Descripción</ion-label>
+        <ion-textarea
+          [(ngModel)]="taskForm.description"
+          autoGrow="true"
+          placeholder="Detalles opcionales">
+        </ion-textarea>
+      </ion-item>
+
+      <ion-item *ngIf="flags.categoriesEnabled">
+        <ion-label>Categoría</ion-label>
+        <ion-select [(ngModel)]="taskForm.categoryId" interface="popover" placeholder="Sin categoría">
+          <ion-select-option value="none">Sin categoría</ion-select-option>
+          <ion-select-option
+            *ngFor="let category of categories; trackBy: trackByCategoryId"
+            [value]="category.id">
+            {{ category.name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item *ngIf="flags.advancedTaskFormEnabled">
+        <ion-label>Prioridad</ion-label>
+        <ion-select [(ngModel)]="taskForm.priority" interface="popover">
+          <ion-select-option value="low">Baja</ion-select-option>
+          <ion-select-option value="medium">Media</ion-select-option>
+          <ion-select-option value="high">Alta</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <div class="form-actions">
+        <ion-button expand="block" (click)="saveTask()">
+          {{ editingTaskId ? 'Guardar cambios' : 'Agregar tarea' }}
+        </ion-button>
+        <ion-button *ngIf="editingTaskId" expand="block" fill="clear" color="medium" (click)="cancelEdit()">
+          Cancelar
+        </ion-button>
+      </div>
+
+      <ion-note *ngIf="feedbackMessage">{{ feedbackMessage }}</ion-note>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="flags.categoriesEnabled">
+    <ion-card-content>
+      <ion-item lines="none">
+        <ion-label>Filtrar por categoría</ion-label>
+        <ion-select [(ngModel)]="filterCategoryId" interface="popover" (ionChange)="onFilterChange()">
+          <ion-select-option value="all">Todas</ion-select-option>
+          <ion-select-option value="none">Sin categoría</ion-select-option>
+          <ion-select-option
+            *ngFor="let category of categories; trackBy: trackByCategoryId"
+            [value]="category.id">
+            {{ category.name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list *ngIf="filteredTasks.length; else emptyState">
+    <ion-item *ngFor="let task of filteredTasks; trackBy: trackByTaskId" class="task-item">
+      <ion-checkbox
+        slot="start"
+        [checked]="task.completed"
+        (ionChange)="toggleTask(task)">
+      </ion-checkbox>
+
+      <ion-label>
+        <h2 [class.completed]="task.completed">{{ task.title }}</h2>
+        <p *ngIf="task.description">{{ task.description }}</p>
+        <div class="task-meta">
+          <ion-chip *ngIf="flags.categoriesEnabled" [style.--background]="task.category?.color || '#e5e7eb'">
+            {{ task.category?.name || 'Sin categoría' }}
+          </ion-chip>
+          <ion-badge [color]="task.priority === 'high' ? 'danger' : task.priority === 'low' ? 'success' : 'warning'">
+            {{ getPriorityLabel(task.priority) }}
+          </ion-badge>
+        </div>
+      </ion-label>
+
+      <ion-button fill="clear" (click)="editTask(task)">Editar</ion-button>
+      <ion-button fill="clear" color="danger" (click)="deleteTask(task)">Eliminar</ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #emptyState>
+    <ion-card class="empty-card">
+      <ion-card-content>
+        <h2>No hay tareas para mostrar</h2>
+        <p>Crea una tarea nueva o cambia el filtro seleccionado.</p>
+      </ion-card-content>
+    </ion-card>
+  </ng-template>
 </ion-content>

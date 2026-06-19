@@ -1,0 +1,78 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Categorías</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ editingCategoryId ? 'Editar categoría' : 'Nueva categoría' }}</ion-card-title>
+      <ion-card-subtitle>Organiza tus tareas con colores y filtros.</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="stacked">Nombre</ion-label>
+        <ion-input [(ngModel)]="form.name" autocomplete="off" placeholder="Ej: Trabajo"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label>Color</ion-label>
+        <ion-select [(ngModel)]="form.color" interface="popover">
+          <ion-select-option *ngFor="let color of palette; trackBy: trackByColor" [value]="color">
+            {{ color }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <div class="preview-row">
+        <ion-chip [style.--background]="form.color">
+          {{ form.name || 'Vista previa' }}
+        </ion-chip>
+      </div>
+
+      <div class="form-actions">
+        <ion-button expand="block" (click)="saveCategory()">
+          {{ editingCategoryId ? 'Guardar cambios' : 'Crear categoría' }}
+        </ion-button>
+        <ion-button *ngIf="editingCategoryId" expand="block" fill="clear" color="medium" (click)="cancelEdit()">
+          Cancelar
+        </ion-button>
+      </div>
+
+      <ion-note *ngIf="feedbackMessage">{{ feedbackMessage }}</ion-note>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Categorías creadas</ion-card-title>
+      <ion-card-subtitle>{{ categories.length }} registradas</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-list *ngIf="categories.length; else emptyState">
+        <ion-item *ngFor="let category of categories; trackBy: trackByCategoryId">
+          <ion-label>
+            <h2>{{ category.name }}</h2>
+            <p>{{ category.color }}</p>
+          </ion-label>
+          <ion-chip [style.--background]="category.color">{{ category.name }}</ion-chip>
+          <ion-button fill="clear" (click)="editCategory(category)">Editar</ion-button>
+          <ion-button fill="clear" color="danger" (click)="deleteCategory(category)">Eliminar</ion-button>
+        </ion-item>
+      </ion-list>
+
+      <ng-template #emptyState>
+        <div class="empty-state">
+          <h2>No hay categorías</h2>
+          <p>Crea la primera para activar el filtrado por categoría.</p>
+        </div>
+      </ng-template>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
