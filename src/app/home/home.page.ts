@@ -95,6 +95,12 @@ export class HomePage implements OnInit {
 
   async ngOnInit(): Promise<void> {
     this.flags = await this.featureFlagService.load();
+
+    this.categoryService.categories$.subscribe(categories => {
+      this.categories = categories;
+      this.changeDetectorRef.markForCheck();
+    });
+
     await this.loadData();
   }
 
